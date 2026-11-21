@@ -1,5 +1,5 @@
 import "./globals.css";
-import { Archivo_Black, Instrument_Serif, JetBrains_Mono, Space_Grotesk } from "next/font/google";
+import localFont from "next/font/local";
 import Footer from "./components/Footer";
 import InitialLoader from "./components/InitialLoader";
 import MotionLayer from "./components/MotionLayer";
@@ -10,26 +10,28 @@ import { DEFAULT_MOTION, DEFAULT_PALETTE, PREFERENCES_SCRIPT } from "./lib/prefe
 import { SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL, SOCIAL_IMAGE } from "./lib/site";
 import type { Metadata, Viewport } from "next";
 
-const displayFont = Archivo_Black({
+const displayFont = localFont({
+  src: "./fonts/archivo-black-latin-400-normal.woff2",
   weight: "400",
-  subsets: ["latin"],
   variable: "--font-archivo-black",
 });
 
-const bodyFont = Space_Grotesk({
-  subsets: ["latin"],
+const bodyFont = localFont({
+  src: "./fonts/space-grotesk-latin-wght-normal.woff2",
+  weight: "300 700",
   variable: "--font-space-grotesk",
 });
 
-const monoFont = JetBrains_Mono({
-  subsets: ["latin"],
+const monoFont = localFont({
+  src: "./fonts/jetbrains-mono-latin-wght-normal.woff2",
+  weight: "100 800",
   variable: "--font-jetbrains-mono",
 });
 
-const serifFont = Instrument_Serif({
+const serifFont = localFont({
+  src: "./fonts/instrument-serif-latin-400-italic.woff2",
   weight: "400",
   style: "italic",
-  subsets: ["latin"],
   variable: "--font-instrument-serif",
 });
 

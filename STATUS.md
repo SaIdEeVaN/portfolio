@@ -1,6 +1,6 @@
 # Status
 
-Last updated: 2026-11-13
+Last updated: 2026-11-21
 
 ## Where things stand
 
@@ -13,6 +13,11 @@ Last updated: 2026-11-13
 - Experience lists Technology Executive, Blockchain Innovation Club (Jul 2026 – Present). The role links to `/projects/bic-rec`.
 - Skills are grouped (Languages, Frontend, Backend and data, Testing, CI and hosting, Security and systems), and each skill links to the projects that use it.
 - Spec motion (reveals, parallax, magnets, cursor, scramble, page wipe) is native CSS/JS; library animations from Motion, Kokonut UI and Bklit UI sit on top.
+
+## Bundle the portfolio fonts
+
+- [x] Check in the four Latin WOFF2 faces and their licenses from Fontsource 5.3.0. Keep the variable weight ranges for Space Grotesk and JetBrains Mono and the italic face for Instrument Serif.
+- [x] Lint, production build, TypeScript and all 77 browser tests passed. Chromium loaded all four fonts from the production server.
 
 ## Done: rebuild the Skills page around the projects (on `main`)
 
@@ -267,6 +272,8 @@ Picked because they fit the neo-brutalist look or show real data. Bklit UI is a 
 - [x] Technology Executive role added to Experience
 
 ## Decisions
+
+- Load the portfolio fonts from the checkout with `next/font/local` so builds can run without access to Google Fonts.
 
 - Old single-page anchors (`/#about`) now open the home page.
 - Tech Team Member end date set to Jun 2026 so it doesn't overlap the Technology Executive role.
