@@ -10,7 +10,7 @@ export type Project = {
   summary: string;
   description: string;
   tags: string[];
-  repoUrl: string;
+  repoUrl?: string;
   liveUrl?: string;
   // A package published on PyPI, shown as a "View on PyPI" button.
   pypiUrl?: string;
@@ -22,7 +22,7 @@ export type Project = {
   rules: { title: string; text: string }[];
 };
 
-// Details are taken from each project's README, linked in repoUrl.
+// Only link to public repositories. The first project is featured on the home page.
 export const PROJECTS: Project[] = [
   {
     slug: "secretsentinel",
@@ -93,6 +93,74 @@ export const PROJECTS: Project[] = [
       {
         title: "A release is checked before PyPI sees it",
         text: "The release job installs the built wheel in a clean environment, checks its ruleset matches the repo's, and must block the demo before it publishes.",
+      },
+    ],
+  },
+  {
+    slug: "recallio",
+    name: "Recallio",
+    year: "2026",
+    summary:
+      "Turn class notes into flashcards and quizzes. Follow a citation from a summary or tutor answer back to the passage it came from.",
+    description:
+      "When you get a question wrong, the useful part is finding what you missed in your notes. Recallio keeps the source alongside each study set so you can check an explanation, flag a card for review or retry just the questions you missed. Try the photosynthesis sample without signing in. In the section on gas exchange, open the citation to see why closing the pores on a leaf saves water but can slow photosynthesis.",
+    tags: ["Next.js", "Supabase", "TypeScript", "Vercel AI Gateway", "JavaScript", "React", "PostgreSQL"],
+    repoUrl: "https://github.com/SaIdEeVaN/recallio",
+    liveUrl: "https://recallio-sai.vercel.app",
+    facts: [
+      { label: "Year", value: "2026" },
+      { label: "Sources", value: "Pasted notes, text-based PDFs and TXT files" },
+      { label: "Sample", value: "Practice in the browser without an account" },
+      { label: "Private sets", value: "Supabase Auth, Storage and Postgres" },
+    ],
+    languages: [
+      { name: "JavaScript", bytes: 148_278 },
+      { name: "CSS", bytes: 17_835 },
+      { name: "PLpgSQL", bytes: 8_676 },
+      { name: "TypeScript", bytes: 1_548 },
+    ],
+    languagesSource: "All four languages by bytes of code, from GitHub, December 2026.",
+    pipelineNote:
+      "Each private study set starts with one source. The same passage IDs connect the original text to the study tools.",
+    pipeline: [
+      {
+        title: "Import",
+        text: "Paste notes or upload a file. Review the extracted text before generating a study set.",
+        tool: "PDF.js and Supabase Storage",
+      },
+      {
+        title: "Index",
+        text: "Split the text into overlapping passages and keep each passage's ID and position in the source.",
+        tool: "JavaScript",
+      },
+      {
+        title: "Generate",
+        text: "Send passages to the model in groups, then check the structure and citations of the summary, cards and questions.",
+        tool: "Vercel AI Gateway and Zod",
+      },
+      {
+        title: "Practice",
+        text: "Answer a quiz and get a score from the server. Each attempt keeps a copy of the questions as they appeared.",
+        tool: "TypeScript and Postgres",
+      },
+      {
+        title: "Review",
+        text: "Revisit flagged cards, retry missed questions or ask the tutor to explain a point using passages from the source.",
+        tool: "React and Next.js",
+      },
+    ],
+    rules: [
+      {
+        title: "Quotes must match",
+        text: "The tutor must supply evidence for a supported answer. The server checks that each quote appears in the passage it cites.",
+      },
+      {
+        title: "Answers stay hidden",
+        text: "A private quiz sends only the question IDs, prompts and choices. The server reveals the key after submission or when you lock in an answer for immediate feedback.",
+      },
+      {
+        title: "Skipped questions count separately",
+        text: "Accuracy uses only the questions you answered. Getting four right out of five attempts gives you 80% even if you skipped a sixth question.",
       },
     ],
   },
@@ -173,7 +241,6 @@ export const PROJECTS: Project[] = [
     description:
       "One home for the club: a filterable event ledger with detail pages, achievements, board and core team profiles, a gallery, news, the club's own projects, learning resources, membership info and a contact form. I built it on my own, from the design system to the tests and the automatic deploys.",
     tags: ["React", "Vite", "Tailwind CSS", "React Router", "Motion", "Playwright", "Firebase Hosting"],
-    repoUrl: "https://github.com/SaIdEeVaN/BIC-REC_Site",
     liveUrl: "https://bicrec.web.app",
     facts: [
       { label: "Year", value: "2026" },

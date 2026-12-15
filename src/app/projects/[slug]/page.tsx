@@ -50,24 +50,26 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
         lede={project.summary}
       >
         <div className="page-header__action project__actions">
-          <a
-            className="btn btn--a1"
-            href={project.repoUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            data-magnetic=""
-          >
-            View code on GitHub
-          </a>
+          {project.repoUrl ? (
+            <a
+              className="btn btn--a1"
+              href={project.repoUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-magnetic=""
+            >
+              View code on GitHub
+            </a>
+          ) : null}
           {project.liveUrl ? (
             <a
-              className="btn"
+              className={project.repoUrl ? "btn" : "btn btn--a1"}
               href={project.liveUrl}
               target="_blank"
               rel="noopener noreferrer"
               data-magnetic=""
             >
-              Open live demo
+              {project.repoUrl ? "Open live demo" : "Visit website"}
             </a>
           ) : null}
           {project.pypiUrl ? (
