@@ -154,6 +154,19 @@ test.describe("titles and share previews", () => {
 test.describe("getting to a project", () => {
   test.use({ viewport: { width: 1440, height: 900 } });
 
+  test("the Supabase skill leads to Recallio's source and demo", async ({ page }) => {
+    await open(page, "/skills");
+    const tile = page.locator(".tile").filter({ hasText: "Supabase" });
+    await tile.getByRole("link", { name: "Recallio" }).click();
+    await expect(page).toHaveURL("/projects/recallio");
+    await expect(page.getByRole("link", { name: "View code on GitHub" })).toHaveAttribute(
+      "href", "https://github.com/SaIdEeVaN/recallio",
+    );
+    await expect(page.getByRole("link", { name: "Open live demo" })).toHaveAttribute(
+      "href", "https://recallio-sai.vercel.app",
+    );
+  });
+
   test("a card on /projects opens that project, with Projects marked in the nav", async ({ page }) => {
     const [project] = PROJECTS;
     await open(page, "/projects");
@@ -179,6 +192,10 @@ test.describe("getting to a project", () => {
 
     await expect(page).toHaveURL("/projects/bic-rec");
     await expect(page.locator("h1")).toHaveText("Blockchain Innovation Club, REC");
+    await expect(page.getByRole("link", { name: "View code on GitHub" })).toHaveCount(0);
+    await expect(page.getByRole("link", { name: "Visit website" })).toHaveAttribute(
+      "href", "https://bicrec.web.app",
+    );
   });
 
   test("old /projects#slug links still land on that project's card", async ({ page }) => {

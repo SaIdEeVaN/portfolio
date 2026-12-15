@@ -11,7 +11,7 @@ import { pageMetadata } from "../lib/site";
 export const metadata: Metadata = pageMetadata({
   title: "Projects",
   description:
-    "Projects by Baviri Setty Sai Deevan: SecretSentinel, a secret scanner for application and Web3 code published on PyPI, a chess engine written from scratch with a teaching mode for its search, the website of the Blockchain Innovation Club at REC, and VoicePath, voice-first skill discovery and scheme matching under the PM-AJAY skilling ecosystem.",
+    "Explore Baviri Setty Sai Deevan's projects, from the SecretSentinel scanner and Recallio study app to a chess engine, the REC Blockchain Innovation Club site and VoicePath.",
   path: "/projects",
 });
 

@@ -1,18 +1,25 @@
 # Status
 
-Last updated: 2026-11-21
+Last updated: 2026-12-15
 
 ## Where things stand
 
 - Neo-brutalist redesign is on `main`, following `portfolio_design_spec.md` (Archivo Black / Space Grotesk / JetBrains Mono / Instrument Serif, Clash / Acid / Noir palettes, Restrained / Springy / Chaotic motion).
 - The site is split into separate pages: `/`, `/about`, `/experience`, `/projects`, `/education`, `/skills`, `/contact`, plus a styled 404.
-- Four projects, newest first: SecretSentinel, Chess Engine, Blockchain Innovation Club, REC (the club website), then VoicePath. `/projects` lists them as cards, and each has its own page at `/projects/<slug>` with its own share preview image. Details come from each project's README and code. SecretSentinel, the newest, is the featured project on the home page. Its page matches the engine as of Nov 7 (killer moves and history, a Texel-tuned tapered evaluation, 62 tests, rated about 1900–2000 against Stockfish). VoicePath's page matches its repo as of Nov 5 (the map, scheme Q&A, emergency numbers, recordings never kept).
-- GitHub Actions runs lint, the build, the type check and a Playwright suite (77 tests) on every push to `main`.
+- The home page features SecretSentinel. The Projects page lists it first, followed by Recallio, Chess Engine, the Blockchain Innovation Club website and VoicePath. Each case study has a dedicated page and share image.
+- GitHub Actions runs lint, the build, the type check and 85 Playwright tests on pull requests and pushes to `main`.
 - Every icon, font and image is served by the site itself; the tests fail on any request to another site.
 - `CLAUDE.md` holds the working rules for Claude: push straight to `main`, the checks to run, where things live and how to add a project.
 - Experience lists Technology Executive, Blockchain Innovation Club (Jul 2026 – Present). The role links to `/projects/bic-rec`.
 - Skills are grouped (Languages, Frontend, Backend and data, Testing, CI and hosting, Security and systems), and each skill links to the projects that use it.
 - Spec motion (reveals, parallax, magnets, cursor, scramble, page wipe) is native CSS/JS; library animations from Motion, Kokonut UI and Bklit UI sit on top.
+
+## Recallio and public project links
+
+- [x] Check Recallio at `9dbcbd2` against its public demo, source files and GitHub language breakdown. Add the case study at `/projects/recallio` and link it from ten skills.
+- [x] Link the club case study to its live website. Omit the GitHub button when the source repository is private.
+- [x] Add browser coverage for the route from Supabase to Recallio, its code and demo links, and the club website link.
+- [x] Lint, production build, TypeScript and all 85 Chromium tests passed locally.
 
 ## Bundle the portfolio fonts
 
@@ -280,7 +287,7 @@ Picked because they fit the neo-brutalist look or show real data. Bklit UI is a 
 - Registry components live in `src/components` (Bklit charts, Kokonut text); site code stays in `src/app`. Kokonut components were restyled to the palette tokens.
 - Two React Compiler lint rules (`set-state-in-effect`, `refs`) are turned off for `src/components/charts/**` only, because the vendored Bklit chart code trips them by design.
 - Chart animations play when the chart scrolls into view and are skipped for OS reduced motion. Restrained motion turns off Motion's transform and layout animations site-wide.
-- Case studies on `/projects` are listed newest first.
+- Keep the featured project first on `/projects`, followed by the remaining case studies in reverse chronological order.
 - A case study's "Rules the code enforces" lists only rules the project's build or tests actually check.
 - `PageLink` accepts `/page#id` links: the page wipe runs as usual, then scrolls to that id instead of the top.
 - Each project has its own page at `/projects/<slug>`; `/projects` is the list. Old `/projects#slug` links still work.
